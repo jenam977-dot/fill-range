@@ -238,6 +238,11 @@ const fill = (start, end, step, options = {}) => {
     return fill(start, end, 1, step);
   }
 
+  if ((typeof start === 'number' && !Number.isInteger(start)) ||
+      (typeof end === 'number' && !Number.isInteger(end))) {
+    return invalidRange(start, end, opts);
+  }
+
   if (isNumber(start) && isNumber(end)) {
     return fillNumbers(start, end, step, opts);
   }
